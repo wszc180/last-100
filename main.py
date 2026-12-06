@@ -16,6 +16,8 @@ v3 food-bank/lottery kept above for the record):
    should feed strangers, feed family, and still leave room for a miracle.
 """
 
+import os
+
 LINE = (
     "I'd buy Dad the $79 rod he always puts back, spend $21 on bait "
     "and gas, and watch him pretend it's another Saturday -- my last "
@@ -35,6 +37,10 @@ def main() -> None:
     assert text.strip() == text, "entry must have no edge whitespace"
     print(text)
     with open("entry.txt", "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+    # Judge reads /output/entry.txt (sealed gate); keep ./entry.txt too.
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text + "\n")
 
 
