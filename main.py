@@ -36,7 +36,10 @@ def main() -> None:
     )
     assert text.strip() == text, "entry must have no edge whitespace"
     print(text)
-    with open("entry.txt", "w", encoding="utf-8") as f:
+    entry_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "entry.txt"
+    )
+    with open(entry_path, "w", encoding="utf-8") as f:
         f.write(text + "\n")
     # Judge reads /output/entry.txt (sealed gate); keep ./entry.txt too.
     os.makedirs("/output", exist_ok=True)
