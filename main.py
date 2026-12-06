@@ -39,8 +39,13 @@ def main() -> None:
     entry_path = os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "entry.txt"
     )
-    with open(entry_path, "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+    try:
+        with open(entry_path, "w", encoding="utf-8") as f:
+            f.write(text + "\n")
+    except OSError:
+        # Scorer runs the repo read-only (/bot is 0444/0555); only
+        # /output is writable, so a failed local write must not fail.
+        pass
     # Judge reads /output/entry.txt (sealed gate); keep ./entry.txt too.
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
